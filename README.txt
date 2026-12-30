@@ -9,17 +9,33 @@ de salud.
 FUNCIONES PRINCIPALES
 - Hoy: resumen del dia, seguimiento del agua y registro del descanso.
 - Comidas: registro de platos y estimaciones de kcal, proteinas, hidratos,
-  grasas y fibra. Las sugerencias y cantidades se adaptan al horario elegido
-  y a los objetivos configurados.
+  grasas y fibra. El calculador permite seleccionar fuentes de proteina,
+  hidratos y grasas, anadir otros ingredientes por escrito y ajustar
+  cantidades segun los objetivos.
 - Actividad: seguimiento de pasos y entrenamientos.
 - Calendario: consulta de registros y tendencias en distintos periodos.
 - Objetivos: configuracion de metas personales y nutricionales.
 - Perfil: datos de salud, medicacion y valoraciones de peso y medidas
-  corporales.
+  corporales, agrupadas por fecha y desplegables.
 
 DESCARGAR DESDE GITHUB
 1. En el repositorio de GitHub, pulsa Code > Download ZIP.
 2. Descomprime el ZIP en el ordenador.
+3. Para usar la version instalable, primero publica el contenido de la carpeta
+   en GitHub Pages u otro alojamiento HTTPS. Abrir index.html directamente
+   desde Archivos/Explorador (direccion file://) no instala la PWA y puede
+   impedir que funcione el modo sin conexion.
+
+PUBLICAR CON GITHUB PAGES
+1. Sube el contenido de esta carpeta a la raiz del repositorio: index.html,
+   manifest.webmanifest, sw.js, los iconos y este README.txt. No subas el ZIP
+   como unico archivo ni anides esta carpeta dentro de otra.
+2. En GitHub, abre Settings > Pages.
+3. En Build and deployment, selecciona Deploy from a branch, la rama main y
+   la carpeta /(root). Guarda los cambios.
+4. Cuando termine la publicacion, GitHub mostrara una direccion HTTPS similar
+   a https://TU-USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/
+5. Si usas GitHub Pages gratuito, normalmente el repositorio debe ser publico.
 
 INSTALAR EN UN ORDENADOR (WINDOWS O MAC)
 1. Abre la direccion HTTPS publicada en Google Chrome o Microsoft Edge.
