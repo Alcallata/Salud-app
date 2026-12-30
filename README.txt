@@ -9,9 +9,8 @@ de salud.
 FUNCIONES PRINCIPALES
 - Hoy: resumen del dia, seguimiento del agua y registro del descanso.
 - Comidas: registro de platos y estimaciones de kcal, proteinas, hidratos,
-  grasas y fibra. El calculador permite seleccionar fuentes de proteina,
-  hidratos y grasas, anadir otros ingredientes por escrito y ajustar
-  cantidades segun los objetivos.
+  grasas y fibra. Marca varios alimentos en cada comida y la app calcula los
+  gramos segun tus objetivos, con ideas de combinaciones.
 - Actividad: seguimiento de pasos y entrenamientos.
 - Calendario: consulta de registros y tendencias en distintos periodos.
 - Objetivos: configuracion de metas personales y nutricionales.
