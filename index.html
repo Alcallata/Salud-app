@@ -42,7 +42,7 @@ button{cursor:pointer}.pri{background:var(--acc);color:var(--on);border:0;font-w
 svg{display:block;width:100%}svg text{fill:var(--mut);font-size:11px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;border:0;padding:4px 0;font-size:.68rem;color:var(--mut)}nav b{display:block;font-size:1.3rem}nav .on{color:var(--acc);font-weight:800}
-.med{display:grid;grid-template-columns:1fr 82px 104px;gap:4px;margin-top:10px}.med select{padding:8px 2px;font-size:.85rem}.dose{display:flex;gap:4px;align-items:center;margin-top:6px}.dose input[type=time]{width:105px}.dp{position:relative}.dp input{position:absolute;inset:0;width:100%;height:100%;opacity:0}#al{background:var(--warn);color:#201800;border-radius:12px;padding:10px;margin-top:8px}
+.med{display:grid;grid-template-columns:1fr 82px 104px;gap:4px;margin-top:10px}.med select{padding:8px 2px;font-size:.85rem}.dose{display:flex;gap:4px;align-items:center;margin-top:6px}.dose input[type=time]{width:105px}.dp{position:relative}.dp input{position:absolute;inset:0;width:100%;height:100%;opacity:0}.aviso{display:block;width:100%;text-align:left;background:var(--warn);color:#201800;border:0;border-radius:12px;padding:12px;margin-top:8px;font-weight:600}
 #saveNotice{background:var(--ok);color:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.88rem}
 #saveNotice.save-error{background:var(--bad)}
 .w:has(.cg){max-width:900px}@media(min-width:760px){.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}}
@@ -54,6 +54,7 @@ nav button{flex:1;border:0;padding:4px 0;font-size:.68rem;color:var(--mut)}nav b
 <header><span class="dp"><button id="fecha" tabindex="-1"></button><input type="date" id="pick" aria-label="Elegir fecha"></span><button data-a="tab" data-v="Ajustes" aria-label="Ajustes">⚙️</button></header>
 <div id="saveNotice" role="status" aria-live="polite" hidden></div><div id="al" hidden></div><main id="m"></main></div><nav id="nav"></nav>
 <script>
+const fechaLocal=Date.prototype.toLocaleDateString;Date.prototype.toLocaleDateString=function(...a){return fechaLocal.apply(this,a).replace(/\p{L}+/gu,w=>w=='de'||w=='del'?w:w[0].toUpperCase()+w.slice(1))};
 const $=s=>document.querySelector(s),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fd=(k,l)=>k.slice(8)+'/'+k.slice(5,7)+'/'+(l?k.slice(0,4):k.slice(2,4)),num=v=>+String(v).replace(',','.')||0;
@@ -125,10 +126,10 @@ const FOOD_DB=[
 {id:'bread',name:'Pan integral',role:'carb',k:250,p:9,c:43,g:4,f:7},
 {id:'crackers',name:'Crackers integrales',role:'carb',k:430,p:10,c:68,g:12,f:7},
 {id:'oats',name:'Avena',role:'carb',k:389,p:17,c:66,g:7,f:10.6},
-{id:'cow-milk',name:'Leche de vaca semidesnatada',role:'carb',unit:'ml',k:46,p:3.4,c:4.8,g:1.5,f:0},
+{id:'cow-milk',name:'Leche de vaca semidesnatada',role:'protein',unit:'ml',k:46,p:3.4,c:4.8,g:1.5,f:0},
 {id:'oat-milk',name:'Leche de avena',role:'carb',unit:'ml',k:45,p:1,c:6.5,g:1.5,f:0},
 {id:'ham',name:'Jamón cocido',role:'protein',k:110,p:19,c:2,g:3,f:0},
-{id:'light-spread-cheese',name:'Queso light de untar',role:'fat',k:150,p:10,c:5,g:9,f:0},
+{id:'light-spread-cheese',name:'Queso light de untar',role:'protein',k:150,p:10,c:5,g:9,f:0},
 {id:'olive-oil',name:'Aceite de oliva',role:'fat',k:884,p:0,c:0,g:100,f:0},
 {id:'avocado',name:'Aguacate',role:'fat',k:160,p:2,c:8.5,g:14.7,f:6.7},
 {id:'peanut-butter',name:'Crema de cacahuete',role:'fat',k:588,p:25,c:20,g:50,f:6},
@@ -146,7 +147,7 @@ const FOOD_DB=[
 {id:'n-Bacalao',name:'Bacalao',role:'protein',k:105,p:23,c:0,g:.9,f:0},
 {id:'n-Sardinas en aceite',name:'Sardinas en aceite',role:'protein',k:208,p:25,c:0,g:11,f:0},
 {id:'n-Yogur natural',name:'Yogur natural',role:'protein',k:61,p:3.5,c:4.7,g:3.3,f:0},
-{id:'n-Queso fresco',name:'Queso fresco',role:'protein',k:174,p:11,c:3,g:13,f:0},
+{id:'n-Queso fresco',name:'Queso fresco',role:'fat',k:174,p:11,c:3,g:13,f:0},
 {id:'n-Lentejas cocidas',name:'Lentejas cocidas',role:'carb',k:116,p:9,c:20,g:.4,f:7.9},
 {id:'n-Garbanzos cocidos',name:'Garbanzos cocidos',role:'carb',k:164,p:8.9,c:27,g:2.6,f:7.6},
 {id:'n-Alubias cocidas',name:'Alubias cocidas',role:'carb',k:127,p:8.7,c:23,g:.5,f:6.4},
@@ -171,11 +172,13 @@ const FOOD_DB=[
 {id:'n-Calabacín',name:'Calabacín',role:'other',k:17,p:1.2,c:3.1,g:.3,f:1},
 {id:'n-Pepino',name:'Pepino',role:'other',k:15,p:.7,c:3.6,g:.1,f:.5},
 {id:'n-Pimiento',name:'Pimiento',role:'other',k:26,p:1,c:6,g:.3,f:2.1},
-{id:'n-Champiñones',name:'Champiñones',role:'other',k:22,p:3.1,c:3.3,g:.3,f:1}
+{id:'n-Champiñones',name:'Champiñones',role:'other',k:22,p:3.1,c:3.3,g:.3,f:1},
+{id:'n-Mozzarella',name:'Mozzarella',role:'fat',k:280,p:22,c:2.2,g:22,f:0},
+{id:'n-Queso curado',name:'Queso curado',role:'fat',k:400,p:25,c:1.3,g:33,f:0}
 ];
 let plannedResults={},planMessages={};
 const mealKind=meal=>{const n=normalizar(meal);return n.includes('desayuno')?'breakfast':n.includes('merienda')||n.includes('media manana')||n.includes('recena')?'snack':n.includes('cena')?'dinner':'lunch'};
-const SOURCE_IDS={protein:['chicken','turkey','egg','egg-white','tuna','salmon','hake','ham'],carb:['rice','pasta','potato','oats','bread','crackers','cow-milk','oat-milk'],fat:['olive-oil','avocado','light-spread-cheese']};
+const SOURCE_IDS={protein:['chicken','turkey','egg','egg-white','tuna','salmon','hake','ham','light-spread-cheese','cow-milk','cottage'],carb:['rice','pasta','potato','oats','bread','crackers','oat-milk'],fat:['olive-oil','avocado','n-Queso fresco','n-Mozzarella','n-Queso curado']};
 const N_=t=>t.split(',').map(x=>'n-'+x);
 const desayuno={protein:['greek-yogurt','skyr','cottage',...N_('Yogur natural,Queso fresco')],carb:['banana','berries','apple',...N_('Pan de centeno,Tortitas de arroz,Naranja,Kiwi,Fresas')],fat:['almonds','peanut-butter',...N_('Nueces,Semillas de chía')],other:N_('Tomate')};
 const POR_HORA={breakfast:desayuno,snack:{...desayuno,carb:[...desayuno.carb,...N_('Pera')],fat:[...desayuno.fat,...N_('Anacardos,Hummus')],other:N_('Zanahoria,Pepino,Tomate')},
@@ -183,7 +186,7 @@ lunch:{protein:['tofu',...N_('Ternera,Lomo de cerdo,Gambas,Bacalao,Sardinas en a
 dinner:{protein:['tofu','cottage',...N_('Gambas,Bacalao,Queso fresco')],carb:['quinoa',...N_('Boniato cocido,Cuscús cocido,Pan de centeno')],fat:N_('Aceitunas,Nueces,Hummus'),other:N_('Tomate,Lechuga,Brócoli,Espinacas,Calabacín,Pepino,Pimiento,Champiñones')}};
 const idsHora=(meal,role)=>[...(SOURCE_IDS[role]||[]),...(POR_HORA[mealKind(meal)][role]||[])];
 const EXTRA='Tomate:18,.9,3.9,.2,1.2;Lechuga:15,1.4,2.9,.2,1.3;Zanahoria:41,.9,10,.2,2.8;Cebolla:40,1.1,9,.1,1.7;Pepino:15,.7,3.6,.1,.5;Pimiento:26,1,6,.3,2.1;Calabacín:17,1.2,3.1,.3,1;Brócoli:34,2.8,7,.4,2.6;Espinacas:23,2.9,3.6,.4,2.2;Champiñones:22,3.1,3.3,.3,1;Naranja:47,.9,12,.1,2.4;Pera:57,.4,15,.1,3.1;Fresas:32,.7,8,.3,2;Melón:34,.8,8,.2,.9;Sandía:30,.6,8,.2,.4;Uvas:69,.7,18,.2,.9;Kiwi:61,1.1,15,.5,3;Lentejas cocidas:116,9,20,.4,7.9;Garbanzos cocidos:164,8.9,27,2.6,7.6;Alubias cocidas:127,8.7,23,.5,6.4;Yogur natural:61,3.5,4.7,3.3,0;Queso fresco:174,11,3,13,0;Mozzarella:280,22,2.2,22,0;Queso curado:400,25,1.3,33,0;Ternera:200,26,0,10,0;Lomo de cerdo:190,28,0,8,0;Gambas:99,24,.2,.3,0;Sardinas en aceite:208,25,0,11,0;Jamón serrano:240,31,0,13,0;Chorizo:455,24,2,38,0;Chocolate negro:580,8,46,42,11;Galletas:460,7,70,17,2.5;Miel:304,.3,82,0,.2;Azúcar:387,0,100,0,0;Nueces:654,15,14,65,6.7;Cacahuetes:567,26,16,49,8.5;Aceitunas:145,1,4,15,3.3;Hummus:170,8,14,10,6;Mantequilla:717,.9,.1,81,0;Pizza:265,11,33,10,2.3;Lasaña:135,8,12,6,1;Paella:160,8,20,5,1;Tortilla de patatas:180,6,14,11,1.5;Croquetas:250,7,24,14,1;Hamburguesa:250,13,24,11,1.5;Gazpacho:45,.9,3.5,3,1;Zumo de naranja:45,.7,10,.2,.2;Cerveza:43,.5,3.6,0,0'.split(';').map(x=>{const[name,v]=x.split(':'),[k,p,c,g,f]=v.split(',').map(Number);return{id:'x-'+name,name,role:'other',k,p,c,g,f}}).filter(x=>!FOOD_DB.some(f=>f.name==x.name));
-const foodsForMeal=(meal,role)=>{const am=['breakfast','snack'].includes(mealKind(meal)),base={protein:am?['egg','egg-white','tuna','ham']:['chicken','turkey','tuna','salmon','hake',...(mealKind(meal)=='dinner'?['egg']:[])],carb:am?['oats','bread','crackers','cow-milk','oat-milk']:['rice','pasta','potato','bread'],fat:['olive-oil','avocado']}[role],ids=[...base,...(POR_HORA[mealKind(meal)][role]||[])];return[...FOOD_DB.filter(x=>ids.includes(x.id)),...S.foods.filter(x=>x.role==role)]};
+const foodsForMeal=(meal,role)=>{const am=['breakfast','snack'].includes(mealKind(meal)),base={protein:am?['egg','egg-white','tuna','ham']:['chicken','turkey','tuna','salmon','hake',...(mealKind(meal)=='dinner'?['egg']:[])],carb:am?['oats','bread','crackers','cow-milk','oat-milk']:['rice','pasta','potato','bread'],fat:['olive-oil','avocado']}[role],ids=[...base,...(POR_HORA[mealKind(meal)][role]||[])];return[...FOOD_DB.filter(x=>x.role==role&&(ids.includes(x.id)||(am&&role=='protein'&&['cow-milk','cottage','light-spread-cheese'].includes(x.id))||(am&&role=='carb'&&x.id=='oat-milk')||(am&&role=='fat'&&x.id=='n-Queso fresco'))),...S.foods.filter(x=>x.role==role)]};
 const alimentosPorRol=role=>[...FOOD_DB.filter(x=>x.role==role),...S.foods.filter(x=>x.role==role)];
 const fuentesConstructor=role=>[...(SOURCE_IDS[role]||[]).map(id=>FOOD_DB.find(x=>x.id==id)).filter(Boolean),...S.foods.filter(x=>x.role==role)];
 function alimentoDesdeTexto(role,text){const query=normalizar(text).trim();if(!query)return null;const foods=role=='other'?[...FOOD_DB,...S.foods,...EXTRA]:alimentosPorRol(role),exact=foods.find(x=>normalizar(x.id)==query||normalizar(x.name)==query);if(exact)return exact;const matches=foods.filter(x=>normalizar(x.name).includes(query)||query.includes(normalizar(x.name)));if(matches.length==1)return matches[0];const estimate=estimarPlato(`100 g ${text}`);return estimate?{id:`typed-${role}-${query.replace(/[^a-z0-9]+/g,'-')}`,name:String(text).trim(),role,k:estimate.k,p:estimate.p,c:estimate.c,g:estimate.g,f:estimate.f}:null}
@@ -313,7 +316,7 @@ return{n:descripcion.trim(),k:Math.round(item.k*escala),p:Math.round(item.p*esca
 const VERDURA={id:'veg',name:'Verduras',role:'other',k:35,p:2,c:7,g:.3,f:3};
 const elegidos={},calculo={},verTodo={},todos=()=>[...FOOD_DB,VERDURA,...S.foods];
 function gramos(t,foods){const lim={protein:[120,50,300],carb:[100,30,300],fat:[10,5,40],other:[120,50,250]},keys=['k','p','c','g'],W={k:2,p:1.5,c:1,g:1};
-const por={ham:[50,30,100],'light-spread-cheese':[30,15,60],'cow-milk':[200,100,300],'oat-milk':[200,100,300],crackers:[30,15,80],oats:[50,30,100],bread:[60,30,150],'olive-oil':[10,5,25]},l=foods.map(f=>por[f.id]||lim[f.role]||lim.other),x=l.map(v=>v[0]),w=keys.map(k=>W[k]/Math.max(t[k],10)**2);
+const por={ham:[50,30,100],'light-spread-cheese':[30,15,60],'cow-milk':[200,100,300],'oat-milk':[200,100,300],crackers:[30,15,80],oats:[50,30,100],bread:[60,30,150],cottage:[60,30,150],'n-Queso fresco':[60,30,150],'olive-oil':[10,5,25]},l=foods.map(f=>por[f.id]||lim[f.role]||lim.other),x=l.map(v=>v[0]),w=keys.map(k=>W[k]/Math.max(t[k],10)**2);
 for(let n=0;n<300;n++)foods.forEach((f,i)=>{let up=.02/l[i][0],low=.02/l[i][0]**2;keys.forEach((k,j)=>{const a=f[k]/100,rest=foods.reduce((s,o,q)=>s+(q==i?0:o[k]/100*x[q]),0);up+=w[j]*a*(t[k]-rest);low+=w[j]*a*a});x[i]=Math.min(l[i][2],Math.max(l[i][1],up/low))});
 const g=x.map(v=>Math.max(5,Math.round(v/5)*5)),v={};for(const k of ['k','p','c','g','f'])v[k]=Math.round(foods.reduce((s,f,i)=>s+(f[k]||0)*g[i]/100,0));
 return{lista:foods.map((f,i)=>({name:f.name,g:g[i],unit:f.unit||'g'})),...v}}
@@ -487,11 +490,12 @@ if(k=='d.sleep')ed().sleep=t.value;else if(k=='d.pasos')ed().pasos=t.value;else 
 save();if($('#rs'))$('#rs').innerHTML=resumen();if($('#gs'))$('#gs').innerHTML=grafica();if($('#bp'))$('#bp').innerHTML=barraPasos()});
 const shown={};
 setInterval(()=>{const n=new Date(),h=n.toTimeString().slice(0,5),k=iso(n),d=day(k),out=[];
-const once=(id,t,txt)=>{if(t&&h>=t&&!shown[k+id]){shown[k+id]=1;out.push(txt)}};
+const once=(id,t,txt)=>{if(t&&h>=t&&!shown[k+id]){shown[k+id]=1;out.push([id,txt])}};
 const left=S.cfg.vasos-(d.agua||[]).length;if(left>0)once('a',S.cfg.aAgua,`💧 Te quedan ${left} vasos de agua.`);
 once('c',S.cfg.aComida,'🍽️ Revisa en Comidas qué te falta hoy.');
 S.meds.forEach(m=>{if(activo(m,k))m.h.slice(0,m.f).forEach((t,j)=>{if(!(d.med||[]).includes(m.id+'-'+j))once('m'+m.id+j,t,'💊 '+m.n)})});
-if(out.length){const a=$('#al');a.textContent=out.join(' ')+' (toca para cerrar)';a.hidden=false;a.onclick=()=>a.hidden=true;navigator.vibrate?.(200);if(document.hidden&&typeof window.Notification!='undefined'&&Notification.permission=='granted')try{new Notification('Mi día',{body:out.join(' ')})}catch(error){notificationMsg='No se pudo mostrar la notificación del sistema.'}}},15000);
+if(out.length){const box=$('#al');out.forEach(([id,txt])=>{box.querySelector(`[data-aviso="${CSS.escape(id)}"]`)?.remove();const x=document.createElement('button');x.type='button';x.className='aviso';x.dataset.aviso=id;x.textContent=txt+'  ✕';x.onclick=()=>{x.remove();box.hidden=!box.children.length};box.appendChild(x)});box.hidden=false;navigator.vibrate?.(200);
+if(document.hidden&&typeof window.Notification!='undefined'&&Notification.permission=='granted')out.forEach(([id,txt])=>{try{new Notification('Mi día',{body:txt,tag:id})}catch(error){notificationMsg='No se pudo mostrar la notificación del sistema.'}})}},15000);
 draw();
 if(location.protocol=='https:'&&'serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.error('No se pudo registrar la app sin conexión:',error)));
 </script></body></html>
