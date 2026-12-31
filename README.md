@@ -1,59 +1,69 @@
+# 💧 Mi día
 
-Aplicación de seguimiento corporal 
-MI DIA - GUIA DE USO E INSTALACION
+## Qué es
 
-QUE ES
-Mi dia es una aplicacion web instalable (PWA) para llevar un seguimiento
-personal de alimentacion, actividad, descanso, ciclo y medidas corporales.
-Es una herramienta de orientacion y no sustituye el consejo de profesionales
-de salud.
+Mi día es una app para llevar el seguimiento de la alimentación, el agua, la
+actividad, el sueño, el ciclo menstrual y las medidas corporales. Es una web
+instalable (PWA) que también se puede empaquetar como APK para Android.
+Es orientativa y no sustituye el consejo de profesionales de la salud.
 
-FUNCIONES PRINCIPALES
-- Hoy: resumen del dia, seguimiento del agua y registro del descanso.
-- Comidas: registro de platos y estimaciones de kcal, proteinas, hidratos,
-  grasas y fibra. Las sugerencias y cantidades se adaptan al horario elegido
-  y a los objetivos configurados.
-- Actividad: seguimiento de pasos y entrenamientos.
-- Calendario: consulta de registros y tendencias en distintos periodos.
-- Objetivos: configuracion de metas personales y nutricionales.
-- Perfil: datos de salud, medicacion y valoraciones de peso y medidas
-  corporales.
+- **Web:** https://alcallata.github.io/Salud-app/
+- **Repositorio:** https://github.com/alcallata/Salud-app
 
-DESCARGAR DESDE GITHUB
-1. En el repositorio de GitHub, pulsa Code > Download ZIP.
-2. Descomprime el ZIP en el ordenador.
+## Datos y limitaciones
 
-INSTALAR EN UN ORDENADOR (WINDOWS O MAC)
-1. Abre la direccion HTTPS publicada en Google Chrome o Microsoft Edge.
-2. En Chrome, usa el icono Instalar de la barra de direcciones o el menu >
-   Instalar Mi dia. En Edge, abre el menu > Aplicaciones > Instalar este sitio
-   como una aplicacion. El texto exacto puede variar segun la version.
-3. Abre Mi dia desde el acceso directo o desde la lista de aplicaciones.
-   Tambien puedes usarla en el navegador sin instalarla.
+- Los datos se guardan en cada dispositivo; no hay sincronización.
+- Para cambiar de móvil: Perfil > Exportar copia, y en el otro Importar copia
+  (sustituye los datos actuales).
+- Las alarmas no suenan con la app cerrada.
+- Calorías, nutrientes, gramos y gasto son estimaciones.
 
-INSTALAR EN ANDROID
-1. Abre la direccion HTTPS en Chrome.
-2. Abre el menu y selecciona Instalar aplicacion o Anadir a pantalla de inicio.
-3. Confirma y abre Mi dia desde el nuevo icono.
+## Cómo funciona
 
-INSTALAR EN IPHONE
-1. Abre la direccion HTTPS en Safari; no abras el HTML desde la app Archivos.
-2. Pulsa Compartir > Anadir a pantalla de inicio > Anadir.
-3. Abre Mi dia desde el nuevo icono.
+Arriba se elige la fecha del registro y se abren los ajustes.
 
-La primera visita requiere conexion a internet para cargar y preparar la app.
-Despues puede abrirse sin conexion. Si se publica una actualizacion, abre la
-direccion HTTPS con conexion y vuelve a cargar la pagina para recibirla.
+- **Hoy:** resumen del día, pasos, sueño, agua y gasto estimado.
+- **Comidas:** cada horario es desplegable. Se marcan los alimentos (o se escriben
+  en "Otros") y "Calcular gramos" propone las cantidades. "Me lo como" guarda
+  la comida. Permite añadir alimentos propios, ver ideas y crear horarios.
+- **Actividad:** pasos y entrenamientos por deporte y minutos, con las kcal
+  estimadas.
+- **Calendario:** consulta por periodos, registro menstrual, sueño, energía,
+  bienestar y notas.
+- **Objetivos:** objetivos nutricionales y meta de peso.
+- **Perfil:** datos personales, medidas, sueño recomendado, salud, medicación y
+  copias de seguridad.
+- **Ajustes:** agua, pasos y horas de aviso.
 
-DATOS, PRIVACIDAD Y LIMITACIONES
-La app no tiene servidor ni sincronizacion: los datos se guardan en el
-navegador de cada dispositivo y no pasan automaticamente del ordenador al
-movil. En Perfil puedes exportar e importar una copia para transferir datos.
-No subas archivos de copia de seguridad JSON al repositorio: pueden contener
-informacion personal y de salud.
+Primeros pasos: completa en Perfil la fecha de nacimiento, la altura y una
+valoración con tu peso. Sin esos datos no se calculan las necesidades diarias.
 
-Si el repositorio es publico, cualquiera podra ver el codigo y abrir la app
-publicada; esto no publica los datos guardados localmente en tu dispositivo.
-Las cifras nutricionales y de salud son estimaciones, no consejo medico.
-Las alarmas programadas con la pagina cerrada no estan disponibles en esta
-version web.
+
+## Usar desde GitHub
+
+**Solo usar la app:** abre https://alcallata.github.io/Salud-app/
+
+- Android (Chrome): menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio.
+- iPhone (Safari): Compartir > Añadir a pantalla de inicio.
+- Ordenador (Chrome o Edge): icono de instalar en la barra de direcciones.
+
+**Descargar el código:** en el repositorio pulsa Code > Download ZIP y descomprime.
+Abrir index.html desde el disco no instala la app ni activa el modo sin
+conexión; debe servirse por HTTPS.
+
+
+## Descargar e instalar el APK (Android)
+
+El APK no está dentro del código. Se descarga desde Releases:
+  https://github.com/alcallata/Salud-app/releases
+
+1. Abre ese enlace en el móvil y descarga el archivo .apk de la última versión.
+2. Tócalo en Descargas y permite "Instalar apps desconocidas" para el
+     navegador o gestor de archivos.
+3. Pulsa Instalar y abre Mi día. Después puedes retirar ese permiso.
+
+Instala solo APK descargados de este repositorio.
+
+
+Los cambios publicados en la web llegan a la app instalada al abrirla con
+internet; normalmente no hace falta generar otro APK.

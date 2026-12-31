@@ -62,11 +62,3 @@ Instala solo APK descargados de este repositorio.
 
 Los cambios publicados en la web llegan a la app instalada al abrirla con
 internet; normalmente no hace falta generar otro APK.
-
-
-DATOS Y LIMITACIONES
-- Los datos se guardan en cada dispositivo; no hay sincronización.
-- Para cambiar de móvil: Perfil > Exportar copia, y en el otro Importar copia
-  (sustituye los datos actuales).
-- Las alarmas no suenan con la app cerrada.
-- Calorías, nutrientes, gramos y gasto son estimaciones.
