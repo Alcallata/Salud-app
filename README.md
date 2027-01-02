@@ -1,81 +1,49 @@
 # 💧 Mi día
 
-## Qué es
+Mi día te ayuda a llevar el seguimiento de tu alimentación, agua, actividad, sueño, ciclo menstrual y medidas corporales. Es orientativa y no sustituye el consejo de profesionales de la salud.
 
-Mi día es una app para llevar el seguimiento de la alimentación, el agua, la
-actividad, el sueño, el ciclo menstrual y las medidas corporales. Es una web
-instalable (PWA) que también se puede empaquetar como APK para Android.
-Es orientativa y no sustituye el consejo de profesionales de la salud.
+**Abrir la app:** https://alcallata.github.io/Salud-app/
 
-* **Web:** https://alcallata.github.io/Salud-app/
-* **Repositorio:** https://github.com/alcallata/Salud-app
+## Instalación
 
-## Datos y limitaciones
+- **Android, desde el navegador:** abre el enlace "https://alcallata.github.io/Salud-app/" en Chrome y elige en el menú ⋮ «Instalar aplicación» o «Añadir a pantalla de inicio».
+- **Android, con archivo .apk:** si te lo han facilitado, ábrelo en el móvil y permite «Instalar apps desconocidas». Acepta los permisos de actividad física y notificaciones, y en los ajustes de batería elige «Sin restricciones».
+- **iPhone:** abre el enlace en Safari y pulsa Compartir > Añadir a pantalla de inicio.
+- **Ordenador:** abre el enlace en Chrome o Edge y usa el icono de instalar de la barra de direcciones.
 
-* Los datos se guardan en cada dispositivo; no hay sincronización.
-* Para cambiar de móvil: Perfil > Exportar copia, y en el otro Importar copia
-(sustituye los datos actuales).
-* Las alarmas no suenan con la app cerrada.
-* Calorías, nutrientes, gramos y gasto son estimaciones.
+## Primeros pasos
+
+1. En **Perfil**, indica tu fecha de nacimiento, altura y sexo, y guarda una valoración con tu peso.
+2. En **Objetivos**, elige tu objetivo y tus pasos diarios.
+3. En **Ajustes** (⚙️), configura el agua y las horas de aviso.
 
 ## Cómo funciona
 
-Arriba se elige la fecha del registro y se abren los ajustes.
+Arriba puedes elegir la fecha que quieres consultar o registrar.
 
-* **Hoy:** resumen del día, barra de pasos, horas dormidas, agua y gasto
-estimado. La primera vez que se abre cada día pregunta cuánto has dormido.
-* **Comidas:** cada horario es desplegable. Se marcan los alimentos (o se escriben
-en "Otros") y se ajustan los gramos; los valores se actualizan al momento.
-"Calcular gramos" propone cantidades y "Me lo como" guarda la comida.
-Permite añadir alimentos propios, ver ideas y crear, ordenar (manteniendo
-pulsado) o eliminar horarios.
-* **Actividad:** entrenamientos por deporte y minutos, pasos y gasto estimado.
-* **Calendario:** registros, medidas y gráficas. Verde: pasos, agua y sueño
-cumplidos; rojo: falta alguno; la gota marca la menstruación.
-* **Objetivos:** objetivos nutricionales, pasos diarios y meta de peso.
-* **Perfil:** datos personales, medidas, sueño recomendado, salud, medicación y
-copias de seguridad.
-* **Ajustes:** agua y horas de aviso.
+- **Hoy:** resumen del día y registro del agua. La primera vez de cada día te pregunta cuántas horas has dormido.
+- **Comidas:** abre un horario, despliega un grupo de alimentos y toca los que quieras. Ajusta los gramos o usa «Calcular gramos», y pulsa «Me lo como» para guardar. Puedes añadir alimentos propios, ver ideas, y crear, ordenar (manteniendo pulsado) o eliminar horarios.
+- **Actividad:** anota tus entrenamientos y consulta los pasos y el gasto estimado.
+- **Calendario:** revisa tus registros, medidas y gráficas, y anota la menstruación. Verde significa pasos, agua y sueño cumplidos; rojo, que faltó alguno. La gota 🩸 marca la menstruación.
+- **Objetivos:** objetivos nutricionales, pasos diarios y meta de peso.
+- **Perfil:** datos personales, medidas, sueño recomendado, salud, medicación y copias de seguridad.
 
-Primeros pasos: completa en Perfil la fecha de nacimiento, la altura y una
-valoración con tu peso. Sin esos datos no se calculan las necesidades diarias.
+## Pasos
 
+El conteo automático durante el día solo funciona en la app Android instalada con .apk. Verás una notificación fija mientras cuenta. En iPhone y en la web no se cuentan pasos.
 
+## Alimentos desconocidos
 
-## Usar desde GitHub
+Si la app no reconoce un alimento, lo busca en Open Food Facts, por lo que necesita internet y envía el nombre del alimento. Los datos son aproximados: revísalos.
 
+## Tus datos
 
+- Se guardan en tu dispositivo y no se sincronizan. Puedes perderlos si desinstalas la app o borras los datos del navegador.
+- La versión .apk y la del navegador guardan los datos por separado.
+- Haz copias en **Perfil > Exportar copia**. Para recuperarlas usa **Importar copia**, que sustituye los datos actuales.
+- Las copias contienen información de salud: guárdalas en un lugar privado.
 
-Solo usar la app: abre https://alcallata.github.io/Salud-app/
+## Limitaciones
 
-
-
-&#x20; - Android (Chrome): menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio.
-
-&#x20; - iPhone (Safari): Compartir > Añadir a pantalla de inicio.
-
-&#x20; - Ordenador (Chrome o Edge): icono de instalar en la barra de direcciones.
-
-
-
-## Descargar e instalar el APK (Android)
-
-
-
-&#x20; 1. En el móvil, abre el .apk y permite "Instalar apps desconocidas".
-
-&#x20; 2. Concede actividad física y notificaciones. Los pasos se cuentan solos y
-
-&#x20;    aparece una notificación fija. En Batería, elige "Sin restricciones".
-
-
-
-Los cambios publicados en la web llegan a la app al abrirla con internet. Solo
-
-hace falta otro APK si cambia la carpeta android.
-
-## Alimentos en internet
-
-Si un alimento no se reconoce, la app lo busca en Open Food Facts (se envía el
-nombre). Los datos son aproximados: revísalos.
-
+- Los avisos de agua, comida y medicación solo aparecen con la app abierta.
+- Calorías, nutrientes, gramos y gasto son estimaciones.
