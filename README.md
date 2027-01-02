@@ -44,26 +44,34 @@ valoración con tu peso. Sin esos datos no se calculan las necesidades diarias.
 
 ## Usar desde GitHub
 
+
+
 Solo usar la app: abre https://alcallata.github.io/Salud-app/
 
-* Android (Chrome): menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio.
-* iPhone (Safari): Compartir > Añadir a pantalla de inicio.
-* Ordenador (Chrome o Edge): icono de instalar en la barra de direcciones.
 
-Descargar el código: en el repositorio pulsa Code > Download ZIP y descomprime.
-Abrir index.html desde el disco no instala la app ni activa el modo sin
-conexión; debe servirse por HTTPS.
+
+&#x20; - Android (Chrome): menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio.
+
+&#x20; - iPhone (Safari): Compartir > Añadir a pantalla de inicio.
+
+&#x20; - Ordenador (Chrome o Edge): icono de instalar en la barra de direcciones.
 
 
 
 ## Descargar e instalar el APK (Android)
 
-1. En el móvil, abre el .apk y permite "Instalar apps desconocidas".
-2. Concede actividad física y notificaciones. 
-3. Los pasos se cuentan solos y
-aparece una notificación fija. En Batería, elige "Sin restricciones".
+
+
+&#x20; 1. En el móvil, abre el .apk y permite "Instalar apps desconocidas".
+
+&#x20; 2. Concede actividad física y notificaciones. Los pasos se cuentan solos y
+
+&#x20;    aparece una notificación fija. En Batería, elige "Sin restricciones".
+
+
 
 Los cambios publicados en la web llegan a la app al abrirla con internet. Solo
+
 hace falta otro APK si cambia la carpeta android.
 
 ## Alimentos en internet

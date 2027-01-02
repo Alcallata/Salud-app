@@ -17,6 +17,13 @@ DATOS Y LIMITACIONES
 - Las alarmas no suenan con la app cerrada.
 - Calorías, nutrientes, gramos y gasto son estimaciones.
 
+USAR DESDE GITHUB
+Solo usar la app: abre https://alcallata.github.io/Salud-app/
+  - Android (Chrome): menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio.
+  - iPhone (Safari): Compartir > Añadir a pantalla de inicio.
+  - Ordenador (Chrome o Edge): icono de instalar en la barra de direcciones.
+
+
 CÓMO FUNCIONA
 Arriba se elige la fecha del registro y se abren los ajustes.
 
@@ -39,26 +46,10 @@ Primeros pasos: completa en Perfil la fecha de nacimiento, la altura y una
 valoración con tu peso. Sin esos datos no se calculan las necesidades diarias.
 
 
-USAR DESDE GITHUB
-Solo usar la app: abre https://alcallata.github.io/Salud-app/
-  - Android (Chrome): menú ⋮ > Instalar aplicación / Añadir a pantalla de inicio.
-  - iPhone (Safari): Compartir > Añadir a pantalla de inicio.
-  - Ordenador (Chrome o Edge): icono de instalar en la barra de direcciones.
-
-Descargar el código: en el repositorio pulsa Code > Download ZIP y descomprime.
-Abrir index.html desde el disco no instala la app ni activa el modo sin
-conexión; debe servirse por HTTPS.
-
-
 DESCARGAR E INSTALAR EL APK (ANDROID)
-El APK con contador de pasos se genera en GitHub:
-  1. Actions > Crear APK > Run workflow. Necesita los secretos
-     KEYSTORE_PASSWORD y KEYSTORE_BASE64. No subas la clave al repositorio.
-  2. Al terminar en verde, descarga mi-dia-apk y descomprímelo.
-  3. Opcional: adjunta el .apk en Releases para descargarlo desde
-     https://github.com/alcallata/Salud-app/releases
-  4. En el móvil, abre el .apk y permite "Instalar apps desconocidas".
-  5. Concede actividad física y notificaciones. Los pasos se cuentan solos y
+
+  1. En el móvil, abre el .apk y permite "Instalar apps desconocidas".
+  2. Concede actividad física y notificaciones. Los pasos se cuentan solos y
      aparece una notificación fija. En Batería, elige "Sin restricciones".
 
 Los cambios publicados en la web llegan a la app al abrirla con internet. Solo
