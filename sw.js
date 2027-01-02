@@ -1,5 +1,5 @@
-const CACHE_NAME = 'mi-dia-app-v22';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'mi-dia-app-v23';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './meditation-mask.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
