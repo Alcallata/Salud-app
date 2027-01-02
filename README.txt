@@ -1,50 +1,89 @@
-MI DÍA
-======
+MI DIA - PROYECTO ANDROID PARA GENERAR APK EN GITHUB
+====================================================
 
-Mi día te ayuda a llevar el seguimiento de tu alimentación, agua, actividad, sueño, ciclo menstrual y medidas corporales. Es orientativa y no sustituye el consejo de profesionales de la salud.
+Este proyecto empaqueta la app web actualizada como una app Android sin conexion.
+Incluye el icono nuevo, selector de fotos/copias de seguridad y soporte para el
+contador de pasos del telefono cuando la app esta abierta y el sensor existe.
 
-Abrir la app: https://alcallata.github.io/Salud-app/
+QUE NECESITAS
+-------------
+- Una cuenta de GitHub y un repositorio donde puedas subir archivos.
+- Un telefono Android para instalar el APK.
+- Una clave privada de firma para generar versiones que actualicen una APK
+  anterior sin desinstalarla. No subas nunca esa clave al repositorio.
 
-INSTALACIÓN
+SUBIR EL PROYECTO
+-----------------
+1. Descomprime la carpeta "Mi-dia-APK-GitHub".
+2. Crea un repositorio nuevo en GitHub, por ejemplo "mi-dia-android".
+3. Sube el CONTENIDO de esta carpeta a la raiz del repositorio. Deben quedar
+   visibles README.txt, settings.gradle, app y .github/workflows/build-apk.yml.
+   No subas unicamente el archivo ZIP.
+4. En GitHub abre la pestaña Actions y habilita los flujos si GitHub lo solicita.
+   El flujo se ejecuta al subir cambios y tambien puede iniciarse manualmente:
+   Actions > Crear APK de Mi dia > Run workflow.
 
-- Android, desde el navegador: abre el enlace en Chrome y elige en el menú ⋮ «Instalar aplicación» o «Añadir a pantalla de inicio».
-- Android, con archivo .apk: si te lo han facilitado, ábrelo en el móvil y permite «Instalar apps desconocidas». Acepta los permisos de actividad física y notificaciones, y en los ajustes de batería elige «Sin restricciones».
-- iPhone: abre el enlace en Safari y pulsa Compartir > Añadir a pantalla de inicio.
-- Ordenador: abre el enlace en Chrome o Edge y usa el icono de instalar de la barra de direcciones.
+DESCARGAR E INSTALAR EL APK DE PRUEBA
+-------------------------------------
+1. Abre Actions y entra en la ejecucion que haya terminado correctamente.
+2. En Artifacts, descarga "mi-dia-apk-debug".
+3. Descomprime ese archivo y copia app-debug.apk al telefono.
+4. Abre el APK en Android y, si el sistema lo solicita, permite temporalmente
+   instalar aplicaciones desde la app que abriste (Archivos o el navegador).
+5. Esta version de prueba tiene el identificador com.midia.salud.debug y puede
+   instalarse junto a una version de distribucion.
 
-PRIMEROS PASOS
+FIRMAR EL APK DE DISTRIBUCION
+-----------------------------
+Para actualizar la misma app conservando sus datos, las versiones deben usar
+el mismo identificador y la misma clave de firma. La clave se crea una sola vez
+y se conserva para siempre; si se pierde, Android no permitira actualizar esa
+instalacion con otra clave.
 
-1. En Perfil, indica tu fecha de nacimiento, altura y sexo, y guarda una valoración con tu peso.
-2. En Objetivos, elige tu objetivo y tus pasos diarios.
-3. En Ajustes (⚙️), configura el agua y las horas de aviso.
+1. En un terminal que tenga Java/keytool (por ejemplo, el terminal de Android
+   Studio) crea una clave. Cambia la ruta del archivo si lo deseas:
 
-CÓMO FUNCIONA
+   keytool -genkeypair -v -keystore mi-dia-release.jks -alias mi-dia -keyalg RSA -keysize 2048 -validity 10000
 
-Arriba puedes elegir la fecha que quieres consultar o registrar.
+   Guarda el archivo .jks y sus contrasenas en un lugar privado con copia de
+   seguridad. No los incluyas en GitHub ni los envies por chat.
 
-- Hoy: resumen del día y registro del agua. La primera vez de cada día te pregunta cuántas horas has dormido.
-- Comidas: abre un horario, despliega un grupo de alimentos y toca los que quieras. Ajusta los gramos o usa «Calcular gramos», y pulsa «Me lo como» para guardar. Puedes añadir alimentos propios, ver ideas, y crear, ordenar (manteniendo pulsado) o eliminar horarios.
-- Actividad: anota tus entrenamientos y consulta los pasos y el gasto estimado.
-- Calendario: revisa tus registros, medidas y gráficas, y anota la menstruación. Verde significa pasos, agua y sueño cumplidos; rojo, que faltó alguno. La gota 🩸 marca la menstruación.
-- Objetivos: objetivos nutricionales, pasos diarios y meta de peso.
-- Perfil: datos personales, medidas, sueño recomendado, salud, medicación y copias de seguridad.
+2. En GitHub, abre el repositorio y ve a Settings > Secrets and variables >
+   Actions > New repository secret. Crea estos cuatro secretos:
 
-PASOS
+   ANDROID_KEYSTORE_BASE64
+   ANDROID_KEYSTORE_PASSWORD
+   ANDROID_KEY_ALIAS
+   ANDROID_KEY_PASSWORD
 
-El conteo automático durante el día solo funciona en la app Android instalada con .apk. Verás una notificación fija mientras cuenta. En iPhone y en la web no se cuentan pasos.
+3. Para obtener el valor de ANDROID_KEYSTORE_BASE64 en Windows PowerShell,
+   usa la ruta real de tu clave:
 
-ALIMENTOS DESCONOCIDOS
+   $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\ruta\mi-dia-release.jks"))
+   Set-Clipboard -Value $b64
 
-Si la app no reconoce un alimento, lo busca en Open Food Facts, por lo que necesita internet y envía el nombre del alimento. Los datos son aproximados: revísalos.
+   Pega el contenido del portapapeles en el secreto de GitHub. En los otros
+   secretos introduce las contrasenas y el alias usados al crear la clave.
 
-TUS DATOS
+4. Ejecuta de nuevo el flujo en Actions. Cuando los cuatro secretos esten
+   configurados, tambien aparecera el artefacto "mi-dia-apk-firmado". Descarga
+   y extrae app-release.apk para instalar la version de distribucion.
 
-- Se guardan en tu dispositivo y no se sincronizan. Puedes perderlos si desinstalas la app o borras los datos del navegador.
-- La versión .apk y la del navegador guardan los datos por separado.
-- Haz copias en Perfil > Exportar copia. Para recuperarlas usa Importar copia, que sustituye los datos actuales.
-- Las copias contienen información de salud: guárdalas en un lugar privado.
-
-LIMITACIONES
-
-- Los avisos de agua, comida y medicación solo aparecen con la app abierta.
-- Calorías, nutrientes, gramos y gasto son estimaciones.
+ACTUALIZACIONES Y DATOS
+-----------------------
+- Antes de reemplazar una instalacion existente, exporta la copia JSON desde
+  Perfil > Copias de seguridad y guardala en un lugar privado.
+- Para actualizar sin borrar los datos, el APK nuevo debe conservar el mismo
+  applicationId (com.midia.salud) y estar firmado con la misma clave que la
+  app instalada. En cada version nueva aumenta versionCode en app/build.gradle.
+- Si el APK que ya tienes usa otro identificador o fue firmado con otra clave,
+  Android rechazara la actualizacion. En ese caso necesitarias el proyecto y
+  la clave con los que se genero aquel APK; desinstalarlo puede borrar sus datos.
+- El APK de prueba y el APK firmado tienen identificadores distintos. El de
+  prueba no sustituye al firmado.
+- El contador de pasos requiere permiso de actividad fisica y sensor compatible.
+  La app lee el sensor mientras esta abierta; tambien se pueden anotar los pasos
+  manualmente. Fotos y copias usan los selectores de archivos de Android.
+- Este flujo genera archivos APK para descargar desde GitHub Actions. No publica
+  la app en Google Play. No se genero un APK en este equipo: GitHub lo compilara
+  al subir el proyecto y ejecutar el flujo.
