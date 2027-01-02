@@ -31,7 +31,7 @@ Arriba puedes elegir la fecha que quieres consultar o registrar.
 
 PASOS
 
-El conteo automático durante el día solo funciona en la app Android instalada con .apk. Verás una notificación fija mientras cuenta. En iPhone y en la web no se cuentan pasos.
+El conteo automático durante el día solo funciona en la app Android instalada con .apk. Verás una notificación fija mientras cuenta. En iPhone y en la web puedes anotarlos a mano en Actividad.
 
 ALIMENTOS DESCONOCIDOS
 
