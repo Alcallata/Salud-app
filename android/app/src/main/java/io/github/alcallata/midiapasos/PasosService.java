@@ -53,7 +53,7 @@ public class PasosService extends Service implements SensorEventListener {
             SensorManager sm = getSystemService(SensorManager.class);
             Sensor sensor = sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
             if (sensor == null) { stopSelf(); return START_NOT_STICKY; }
-            escuchando = sm.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL, 3_000_000);
+            escuchando = sm.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL, 60_000_000);
         }
         return START_STICKY;
     }
